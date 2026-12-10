@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>쿠카 새벽 코치</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#2c3557">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="쿠카">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, brief, never scolding — a coach who wakes before you.
+   IDEA: the 05:00 dawn sky; Kooka the kookaburra greets the sunrise and keeps your log.
+   PICTURE: a dawn band with the bird on a branch, the day's plan in its speech bubble.
+   COLOUR and TYPE: dawn coral field, ink night blue, kookaburra wing teal; Jua for Kooka, Plex Sans KR body.
+   LAYOUT: one column, tabs at the bottom like a phone app, cards that stack. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf6f0,#141822);--card:light-dark(#fff,#1e2330);--ink:light-dark(#1d2333,#eef0f5);--mut:light-dark(#6a6f7d,#a4a9b6);--line:light-dark(#eadfd3,#2c3242);--sun:#e8664a;--sun2:light-dark(#f7b267,#c9763e);--teal:light-dark(#2b6f88,#6cb7d1);--ok:light-dark(#2f7d5b,#6fcf9f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+.sky{background:linear-gradient(180deg,light-dark(#2c3557,#0d1020) 0%,light-dark(#8a4f6d,#3a2440) 48%,var(--sun) 82%,var(--sun2) 100%);color:#fff;padding:18px max(5vw,16px) 0;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+h1{font:28px/1.05 Jua,sans-serif;margin:0}
+.date{font-size:14px;opacity:.85}
+.stage{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:end;margin-top:10px}
+.bird{width:120px;height:132px}.bird svg{width:100%;height:100%;overflow:visible}
+@media (prefers-reduced-motion:no-preference){.bird .b{animation:bob 4s ease-in-out infinite;transform-origin:60px 110px}.bird.cheer .b{animation:hop .45s ease-in-out 3}}
+@keyframes bob{50%{transform:rotate(-3deg)}}@keyframes hop{50%{transform:translateY(-8px)}}
+.bubble{background:#fff;color:#1d2333;border-radius:18px 18px 18px 4px;padding:12px 14px;font:18px/1.35 Jua,sans-serif;margin-bottom:28px;box-shadow:0 6px 18px #0003}
+.bubble small{display:block;font:13px/1.4 "IBM Plex Sans KR",sans-serif;color:#555;margin-top:4px}
+.branch{height:14px;background:#5b3b26;border-radius:7px 7px 0 0;margin:0 -6vw}
+main{padding:16px max(5vw,16px);max-width:720px;margin:0 auto;display:grid;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+h2{font:20px/1.2 Jua,sans-serif;margin:0 0 10px}
+.mut{color:var(--mut);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{font-size:14px;color:var(--mut);display:grid;gap:4px}
+input,select,textarea{font:16px "IBM Plex Sans KR",sans-serif;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%;min-height:44px}
+button{font:600 15px "IBM Plex Sans KR",sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.p{background:var(--sun);border-color:var(--sun);color:#fff}button.t{background:var(--teal);border-color:var(--teal);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.big{font:44px/1 Jua,sans-serif}.meter{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.meter i{display:block;height:100%;background:var(--sun);border-radius:6px}
+.plan{display:grid;grid-template-columns:4.5em 1fr;gap:4px 10px}.plan b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.list{display:grid;gap:8px}.item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;gap:10px;justify-content:space-between;align-items:center}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--line);white-space:nowrap}
+.stat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat div{border:1px solid var(--line);border-radius:12px;padding:10px}.stat b{font:26px/1.1 Jua,sans-serif;display:block}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;border-radius:0;background:none;min-height:60px;color:var(--mut);font-size:14px}nav button[aria-selected=true]{color:var(--sun);box-shadow:inset 0 3px var(--sun)}
+.warn{background:light-dark(#fff3e6,#3a2a1c);border:1px solid var(--sun2);border-radius:12px;padding:10px 12px;font-size:14px}
+.sv{font-size:13px;color:var(--mut);min-height:1.4em}
+.hide{display:none}
+@media(max-width:420px){.stage{grid-template-columns:92px 1fr}.bird{width:92px;height:102px}.bubble{font-size:16px}.big{font-size:38px}}
+</style>
+</head>
+<body>
+<header class="sky">
+  <div class="top"><h1>쿠카 새벽 코치</h1><span class="date" id="today"></span></div>
+  <div class="stage">
+    <div class="bird" id="bird" aria-hidden="true"><svg viewBox="0 0 120 130"><g class="b">
+      <ellipse cx="60" cy="122" rx="34" ry="5" fill="#0003"/>
+      <path d="M78 70 Q104 84 100 118 L84 112 Z" fill="#6b4a33"/>
+      <ellipse cx="58" cy="82" rx="30" ry="34" fill="#f3e7d3"/>
+      <path d="M70 58 Q96 70 88 110 Q70 104 66 80 Z" fill="#7a5539"/>
+      <path d="M74 76 Q88 82 86 98 Q76 94 74 84 Z" fill="#3f8fb0"/>
+      <circle cx="54" cy="42" r="26" fill="#f6ecdc"/>
+      <path d="M32 36 Q54 16 78 34 Q66 30 54 32 Q42 30 32 36 Z" fill="#8a6446"/>
+      <path d="M40 44 Q54 40 70 44" stroke="#5b3b26" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <circle cx="46" cy="44" r="4" fill="#1d2333"/><circle cx="47.5" cy="42.5" r="1.3" fill="#fff"/>
+      <path d="M26 50 L-6 56 L26 58 Z" fill="#3a3a3a"/><path d="M26 54 L-4 56 L26 58 Z" fill="#c9b79a"/>
+      <path d="M50 114 v8 M62 114 v8" stroke="#5b3b26" stroke-width="3"/>
+    </g></svg></div>
+    <div class="bubble" id="bubble" role="status">좋은 아침이에요! 쿠카예요.<small>불러오는 중…</small></div>
+  </div>
+  <div class="branch"></div>
+</header>
+
+<main id="v-today">
+  <div id="dbwarn" class="warn hide"></div>
+  <section class="card"><h2>오늘 계획</h2><div class="plan" id="plan"></div><p class="mut" id="sleepPlan"></p></section>
+  <section class="card"><h2>확언</h2>
+    <div class="row" style="justify-content:space-between"><span class="big" id="affN">0</span><span class="mut" id="affDays"></span></div>
+    <div class="meter" style="margin:10px 0"><i id="affBar" style="width:0"></i></div>
+    <div class="row"><button class="p" data-aff="60">+60 아침</button><button class="p" data-aff="20">+20</button><button data-aff="10">+10</button><button data-aff="-10">−10</button></div>
+    <p class="mut" id="affEnd"></p>
+  </section>
+  <section class="card"><h2>공부 타이머</h2>
+    <div class="row"><select id="tSub" aria-label="과목"></select><select id="tMin" aria-label="분"><option>40</option><option>25</option><option>10</option></select></div>
+    <div class="row" style="margin-top:10px;justify-content:space-between"><span class="big" id="tClock">40:00</span><span class="row"><button class="t" id="tGo">시작</button><button id="tStop">끝내기</button></span></div>
+  </section>
+  <section class="card"><h2>오늘 기록</h2>
+    <div class="grid2">
+      <label>수면 시간<input id="fSleep" type="number" step="0.5" min="0" max="14" inputmode="decimal"></label>
+      <label>공부(분)<input id="fMin" type="number" min="0" step="5" inputmode="numeric"></label>
+      <label>과목<input id="fSub" placeholder="TOEIC LC"></label>
+      <label>응급수술<select id="fEm"><option value="N">없음</option><option value="Y">있음</option></select></label>
+    </div>
+    <label style="margin-top:10px">메모<textarea id="fNote" rows="2"></textarea></label>
+    <div class="row" style="margin-top:10px"><button class="p" id="fSave">저장</button><span class="sv" id="fSv"></span></div>
+  </section>
+  <section class="card"><h2>오늘 복습할 오답</h2><div class="list" id="dueList"></div></section>
+</main>
+
+<main id="v-mock" class="hide">
+  <section class="card"><h2>모의고사 결과</h2>
+    <div class="grid2">
+      <label>날짜<input id="mDate" type="date"></label>
+      <label>시험<select id="mExam"><option>TOEIC</option><option>OET</option><option>IELTS</option></select></label>
+      <label>교재·회차<input id="mName"></label>
+      <label>LC 맞은 개수<input id="mLc" type="number" min="0" max="100" inputmode="numeric"></label>
+      <label>RC 맞은 개수<input id="mRc" type="number" min="0" max="100" inputmode="numeric"></label>
+      <label>RC 못 푼 개수<input id="mUn" type="number" min="0" max="100" inputmode="numeric"></label>
+      <label>Part 5·6 틀림<input id="m56" type="number" min="0" inputmode="numeric"></label>
+      <label>Part 7 틀림<input id="m7" type="number" min="0" inputmode="numeric"></label>
+    </div>
+    <label style="margin-top:10px">메모<input id="mNote"></label>
+    <p class="mut" id="mEst"></p>
+    <div class="row"><button class="p" id="mSave">저장</button><span class="sv" id="mSv"></span></div>
+  </section>
+  <section class="card"><h2>지난 기록</h2><div class="list" id="mockList"></div></section>
+  <section class="card"><h2>공식 성적</h2>
+    <div class="grid2">
+      <label>날짜<input id="oDate" type="date"></label><label>시험<select id="oExam"><option>TOEIC</option><option>OET</option><option>IELTS</option><option>PTE</option></select></label>
+      <label>Listening<input id="oL" inputmode="numeric"></label><label>Reading<input id="oR" inputmode="numeric"></label>
+      <label>Speaking<input id="oS"></label><label>Writing<input id="oW"></label>
+      <label>총점<input id="oT" inputmode="numeric"></label><label>만료일<input id="oX" type="date"></label>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="p" id="oSave">저장</button><span class="sv" id="oSv"></span></div>
+    <div class="list" id="offList" style="margin-top:10px"></div>
+  </section>
+</main>
+
+<main id="v-err" class="hide">
+  <section class="card"><h2>오답 추가</h2>
+    <div class="grid2">
+      <label>시험<select id="eExam"><option>TOEIC</option><option>OET</option><option>IELTS</option></select></label>
+      <label>파트<input id="ePart" placeholder="Part 5"></label>
+      <label>유형<select id="eType"><option>어휘</option><option>문법</option><option>독해</option><option>듣기-못들음</option><option>듣기-함정</option><option>시간부족</option><option>실수</option></select></label>
+      <label>복습일<input id="eRev" type="date"></label>
+    </div>
+    <label style="margin-top:10px">문제·메모<textarea id="eItem" rows="2"></textarea></label>
+    <div class="row" style="margin-top:10px"><button class="p" id="eSave">저장 (3일 뒤 복습)</button><span class="sv" id="eSv"></span></div>
+  </section>
+  <section class="card"><h2>오답 목록</h2><div class="row" style="margin-bottom:8px"><label class="row" style="color:var(--ink)"><input type="checkbox" id="eAll" style="width:22px;min-height:22px"> 해결한 것도 보기</label></div><div class="list" id="errList"></div></section>
+</main>
+
+<main id="v-week" class="hide">
+  <section class="card"><h2>지난 7일</h2><div class="stat" id="wStat"></div></section>
+  <section class="card"><h2>쿠카의 조정안</h2><div class="list" id="wTips"></div><p class="mut">규칙 기반 제안이에요. 자세한 점검은 PC에서 "주간 점검"이라고 말하면 Claude가 해 줘요.</p></section>
+  <section class="card"><h2>약점 (안 푼 오답)</h2><div class="list" id="wWeak"></div></section>
+  <section class="card"><h2>내보내기 · 백업</h2>
+    <p class="mut" style="margin-top:0">기록은 이 폰에만 있어요. 일요일마다 복사해서 PC의 Claude 대화에 붙여 넣으면 CSV로 정리하고 주간 점검을 해 줘요. 앱을 지우기 전에도 꼭 내보내세요.</p>
+    <div class="row"><button class="p" id="xCopy">기록 복사</button><button id="xFile">파일로 저장</button><span class="sv" id="xSv"></span></div>
+    <details style="margin-top:12px"><summary>백업 되살리기</summary>
+      <label style="margin-top:8px">복사해 둔 기록 붙여 넣기<textarea id="xIn" rows="3"></textarea></label>
+      <div class="row" style="margin-top:8px"><button class="t" id="xLoad">합치기</button><span class="sv" id="xLv"></span></div>
+    </details>
+  </section>
+</main>
+
+<nav role="tablist"><button data-v="today" aria-selected="true">오늘</button><button data-v="mock">모의고사</button><button data-v="err">오답</button><button data-v="week">주간</button></nav>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate()+n); return ymd(d); };
+const TODAY = ymd(new Date());
+const WD = ["일","월","화","수","목","금","토"];
+const PLAN = {
+  1:[["05:40","TOEIC LC"]], 2:[["05:40","TOEIC RC"],["13:00","외래"]], 3:[["05:40","TOEIC LC"],["16:00","픽업 중 LC 듣기"]],
+  4:[["05:40","OET Writing"],["13:00","외래"]], 5:[["05:40","TOEIC RC"],["16:00","픽업 중 LC 듣기"],["21:00","캠블리"]],
+  6:[["05:40","OET Writing + Listening"]], 0:[["05:40","휴식"],["21:15","캠블리"]]
+};
+const ALWAYS = [["05:05","확언 60"],["12:00","확언 20"],["20:30","확언 20"]];
+const SLEEP = [["2026-12-28","22:00","05:00"],["2026-12-21","22:30","05:40"],["2026-12-14","23:00","06:20"]];
+const AFF_BASE = 20, AFF_FROM = "2026-12-10", AFF_GOAL = 100;
+const S = { daily:{}, mock:{}, errors:{}, official:{}, db:null };
+
+let lsOK = true; const ls = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { lsOK=false; return null; } }, set(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+function say(main, sub, mood){ $("bubble").innerHTML = esc(main) + (sub ? `<small>${esc(sub)}</small>` : ""); $("bird").className = "bird " + (mood||""); }
+
+// ---- storage: db first, this-device fallback
+const queue = {};
+async function put(col, id, data){
+  data = { ...data, updatedAt: new Date().toISOString() };
+  S[col][id] = data; ls.set("kooka-"+col, S[col]); render();
+  return lsOK ? "저장됨" : "저장 실패: 개인정보 보호 모드인지 확인해 주세요";
+}
+async function del(col, id){ delete S[col][id]; ls.set("kooka-"+col, S[col]); render(); }
+function flash(el, p){ $(el).textContent = "저장 중…"; p.then(t => $(el).textContent = t); }
+
+// ---- today
+const day = () => S.daily[TODAY] || { date: TODAY };
+function affDone(){ let n = AFF_BASE; for (const [d, r] of Object.entries(S.daily)) if (d >= AFF_FROM && (+r.affirmation_count||0) >= AFF_GOAL) n++; return n; }
+function renderToday(){
+  const wd = new Date().getDay();
+  const yest = S.daily[addDays(TODAY,-1)];
+  const items = [...ALWAYS, ...PLAN[wd]].sort((a,b)=>a[0].localeCompare(b[0]));
+  $("plan").innerHTML = items.map(([t,x]) => `<b>${t}</b><span>${esc(x)}</span>`).join("");
+  const sp = SLEEP.find(s => TODAY >= s[0]);
+  $("sleepPlan").textContent = sp ? `수면 목표: ${sp[1]} 취침 · ${sp[2]} 기상` : "수면 전환은 12/14부터 (23:00 취침 · 06:20 기상)";
+  const d = day(), n = +d.affirmation_count || 0, done = affDone(), todayDone = n >= AFF_GOAL;
+  $("affN").textContent = n; $("affBar").style.width = Math.min(100, n) + "%";
+  $("affDays").textContent = `누적 ${done}/100일`;
+  const left = AFF_GOAL - done;
+  $("affEnd").textContent = left <= 0 ? "100일 완주!" : `매일 하면 ${addDays(TODAY, todayDone ? left : left - 1)} 완주`;
+  for (const [id, k] of [["fSleep","sleep_hours"],["fMin","study_minutes"],["fSub","subject"],["fNote","note"]]) if (document.activeElement !== $(id)) $(id).value = d[k] ?? "";
+  $("fEm").value = d.emergency_surgery || "N";
+  if (!$("fSub").value) $("fSub").placeholder = PLAN[wd][0][1];
+  const due = Object.entries(S.errors).filter(([,e]) => e.resolved !== "Y" && e.review_date <= TODAY);
+  $("dueList").innerHTML = due.length ? due.map(([id,e]) => errItem(id,e)).join("") : `<p class="mut">오늘은 복습할 오답이 없어요.</p>`;
+  if (yest?.emergency_surgery === "Y") say("어제 응급수술 고생했어요.", "오늘은 듣기 10분이면 달성이에요. 잠이 먼저예요.");
+  else if (todayDone) say("확언 100번 완료!", `누적 ${done}일. 오늘 공부는 ${d.study_minutes||0}분.`, "cheer");
+  else say(`${WD[wd]}요일 05:40은 ${PLAN[wd][0][1]}.`, n ? `확언 ${n}/100 — ${100-n}번 남았어요.` : "확언 60번부터 시작해요.");
+}
+document.querySelectorAll("[data-aff]").forEach(b => b.onclick = () => {
+  const d = day(), n = Math.max(0, (+d.affirmation_count||0) + +b.dataset.aff);
+  put("daily", TODAY, { ...d, affirmation_count: n }); if (n >= AFF_GOAL && n - +b.dataset.aff < AFF_GOAL) $("bird").className = "bird cheer";
+});
+$("fSave").onclick = () => {
+  const num = id => $(id).value === "" ? "" : +$(id).value;
+  flash("fSv", put("daily", TODAY, { ...day(), sleep_hours: num("fSleep"), study_minutes: num("fMin"), subject: $("fSub").value.trim() || $("fSub").placeholder, emergency_surgery: $("fEm").value, note: $("fNote").value.trim() }));
+};
+
+// ---- timer (kept on this device so a refresh doesn't lose it)
+$("tSub").innerHTML = ["TOEIC LC","TOEIC RC","OET Writing","OET Listening","OET Reading","단어","캠블리 준비"].map(s=>`<option>${s}</option>`).join("");
+$("tSub").value = PLAN[new Date().getDay()][0][1].split(" + ")[0] === "휴식" ? "단어" : PLAN[new Date().getDay()][0][1].split(" + ")[0];
+let T = ls.get("kooka-timer"), tick = null;
+function tDraw(){ const rem = T ? Math.max(0, T.end - Date.now()) : +$("tMin").value*60000; const m = Math.floor(rem/60000), s = Math.floor(rem%60000/1000);
+  $("tClock").textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`; $("tGo").textContent = T ? "진행 중" : "시작";
+  if (T && rem === 0) tFinish(); }
+function tFinish(){ const mins = Math.round((Math.min(Date.now(), T.end) - T.start)/60000); const sub = T.sub; T = null; ls.set("kooka-timer", null); clearInterval(tick); tDraw();
+  if (mins > 0) { const d = day(); put("daily", TODAY, { ...d, study_minutes: (+d.study_minutes||0) + mins, subject: d.subject || sub }); say(`${sub} ${mins}분 끝!`, "오늘 기록에 더해 놨어요.", "cheer"); } }
+$("tGo").onclick = () => { if (T) return; const ms = +$("tMin").value*60000; T = { start: Date.now(), end: Date.now()+ms, sub: $("tSub").value }; ls.set("kooka-timer", T); tick = setInterval(tDraw, 1000); tDraw(); };
+$("tStop").onclick = () => { if (T) tFinish(); };
+$("tMin").onchange = tDraw; if (T) tick = setInterval(tDraw, 1000);
+
+// ---- mock tests
+const est = (lc, rc) => (lc === "" || rc === "") ? null : { l: Math.min(495, Math.max(5, lc*5)), r: Math.min(495, Math.max(5, rc*5)) };
+function mockEst(){ const e = est($("mLc").value, $("mRc").value); $("mEst").textContent = e ? `추정 ${e.l+e.r}점 (LC ${e.l} · RC ${e.r}) — 맞은 개수×5로 어림한 값이며 공식 환산이 아니에요.` : ""; }
+["mLc","mRc"].forEach(id => $(id).oninput = mockEst);
+$("mDate").value = TODAY; $("oDate").value = TODAY;
+$("mSave").onclick = () => {
+  const n = id => $(id).value === "" ? "" : +$(id).value; const e = est($("mLc").value, $("mRc").value);
+  if ($("mLc").value === "" && $("mRc").value === "") { $("mSv").textContent = "맞은 개수를 넣어 주세요"; return; }
+  flash("mSv", put("mock", $("mDate").value + "-" + Date.now().toString(36), { date: $("mDate").value, exam: $("mExam").value, test_name: $("mName").value.trim(), lc_correct: n("mLc"), rc_correct: n("mRc"), rc_unanswered: n("mUn"), part5_6_wrong: n("m56"), part7_wrong: n("m7"), score_estimate: e ? e.l+e.r : "", note: $("mNote").value.trim() }));
+};
+const mocks = () => Object.entries(S.mock).sort((a,b) => (b[1].date||"").localeCompare(a[1].date||"") || b[0].localeCompare(a[0]));
+function renderMock(){
+  const m = mocks();
+  $("mockList").innerHTML = m.length ? m.map(([id,x], i) => { const prev = m[i+1]?.[1]; const diff = prev && x.score_estimate !== "" && prev.score_estimate !== "" ? x.score_estimate - prev.score_estimate : null;
+    return `<div class="item"><div><b>${esc(x.date)}</b> ${esc(x.exam)} ${esc(x.test_name)}<div class="mut">LC ${esc(x.lc_correct)} · RC ${esc(x.rc_correct)}${x.rc_unanswered!==""?` · 못 푼 ${esc(x.rc_unanswered)}`:""} — 추정 ${esc(x.score_estimate)}${diff!==null?` (${diff>=0?"+":""}${diff})`:""}</div></div><button data-del="mock:${esc(id)}" aria-label="삭제">삭제</button></div>`; }).join("") : `<p class="mut">아직 기록이 없어요. 한 달 전 모의고사 점수는 기억나지 않으니 다음 회차부터 남겨요.</p>`;
+  const o = Object.entries(S.official).sort((a,b)=>(b[1].date||"").localeCompare(a[1].date||""));
+  $("offList").innerHTML = o.map(([id,x]) => `<div class="item"><div><b>${esc(x.date)}</b> ${esc(x.exam)} 총 ${esc(x.total)}<div class="mut">L ${esc(x.listening)} · R ${esc(x.reading)} · S ${esc(x.speaking)} · W ${esc(x.writing)}${x.expiry?` · 만료 ${esc(x.expiry)}`:""}</div></div><button data-del="official:${esc(id)}">삭제</button></div>`).join("");
+}
+$("oSave").onclick = () => flash("oSv", put("official", $("oDate").value + "-" + $("oExam").value, { date: $("oDate").value, exam: $("oExam").value, listening: $("oL").value, reading: $("oR").value, speaking: $("oS").value, writing: $("oW").value, total: $("oT").value, expiry: $("oX").value }));
+
+// ---- errors
+$("eRev").value = addDays(TODAY, 3);
+function errItem(id, e){ return `<div class="item"><div><span class="tag">${esc(e.exam)} ${esc(e.part)}</span> <span class="tag">${esc(e.error_type)}</span><div>${esc(e.item)}</div><div class="mut">복습 ${esc(e.review_date)}</div></div>${e.resolved==="Y"?`<button data-undo="${esc(id)}">되살리기</button>`:`<span class="row" style="flex:none"><button class="t" data-ok="${esc(id)}">해결</button><button data-later="${esc(id)}">3일 뒤</button></span>`}</div>`; }
+$("eSave").onclick = () => { if (!$("eItem").value.trim()) { $("eSv").textContent = "문제나 메모를 적어 주세요"; return; }
+  flash("eSv", put("errors", TODAY + "-" + Date.now().toString(36), { date: TODAY, exam: $("eExam").value, part: $("ePart").value.trim(), error_type: $("eType").value, item: $("eItem").value.trim(), review_date: $("eRev").value || addDays(TODAY,3), resolved: "N" }));
+  $("eItem").value = ""; };
+$("eAll").onchange = render;
+function renderErr(){ const all = $("eAll").checked; const l = Object.entries(S.errors).filter(([,e]) => all || e.resolved !== "Y").sort((a,b)=>(a[1].review_date||"").localeCompare(b[1].review_date||""));
+  $("errList").innerHTML = l.length ? l.map(([id,e]) => errItem(id,e)).join("") : `<p class="mut">남은 오답이 없어요.</p>`; }
+document.addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.ok) put("errors", b.dataset.ok, { ...S.errors[b.dataset.ok], resolved: "Y" });
+  if (b.dataset.undo) put("errors", b.dataset.undo, { ...S.errors[b.dataset.undo], resolved: "N" });
+  if (b.dataset.later) put("errors", b.dataset.later, { ...S.errors[b.dataset.later], review_date: addDays(TODAY, 3) });
+  if (b.dataset.del) { const [c, id] = b.dataset.del.split(":"); if (b.dataset.sure) del(c, id); else { b.dataset.sure = 1; b.textContent = "정말?"; } } });
+
+// ---- week
+function renderWeek(){
+  const days = [...Array(7)].map((_,i) => addDays(TODAY, -i)); const rows = days.map(d => S.daily[d]).filter(Boolean);
+  const mins = rows.reduce((a,r) => a + (+r.study_minutes||0), 0); const sl = rows.filter(r => r.sleep_hours !== "" && r.sleep_hours != null);
+  const avg = sl.length ? sl.reduce((a,r)=>a + +r.sleep_hours, 0)/sl.length : null; const affW = rows.filter(r => +r.affirmation_count >= AFF_GOAL).length; const em = rows.filter(r => r.emergency_surgery === "Y").length;
+  $("wStat").innerHTML = [["공부", `${mins}분`, "계획 240분 (40분×6일)"],["평균 수면", avg===null?"—":`${avg.toFixed(1)}시간`, `${sl.length}일 기록`],["확언 100번", `${affW}/7일`, `누적 ${affDone()}/100일`],["응급수술", `${em}회`, "다음 날은 10분 듣기로 인정"]]
+    .map(([a,b,c]) => `<div><span class="mut">${a}</span><b>${esc(b)}</b><span class="mut">${esc(c)}</span></div>`).join("");
+  const tips = []; const m = mocks().find(([,x]) => x.exam === "TOEIC" && x.lc_correct !== "" && x.rc_correct !== "")?.[1];
+  if (avg !== null && avg < 7) tips.push("평균 수면이 7시간 미만이에요. 공부를 늘리기보다 이번 주는 한 블록을 30분으로 줄이고 취침 시간을 먼저 지켜요.");
+  if (m) { const d = m.lc_correct - m.rc_correct; tips.push(Math.abs(d) <= 5 ? `최근 모의고사 LC ${m.lc_correct} · RC ${m.rc_correct}: 비슷해요. TOEIC 아침은 LC 2일 · RC 2일.` : d > 0 ? `최근 모의고사 LC가 ${d}개 더 맞았어요. TOEIC 아침을 RC 3일 · LC 1일로.` : `최근 모의고사 RC가 ${-d}개 더 맞았어요. TOEIC 아침을 LC 3일 · RC 1일로.`); }
+  else tips.push("모의고사 기록이 아직 없어요. 다음 주 하루를 모의고사로 바꾸면 LC·RC 배분을 정할 수 있어요.");
+  const feb = mocks().filter(([,x]) => (x.date||"").startsWith("2027-02") && x.score_estimate !== "");
+  if (feb.length && Math.max(...feb.map(([,x]) => +x.score_estimate)) < 750) tips.push("2월 모의고사 추정 점수가 750 미만이에요. 첫 응시 목표와 일정을 PC에서 다시 이야기해요.");
+  if (rows.length < 4) tips.push("이번 주 기록이 적어요. 탓하지 말고, 내일 아침 확언 60번만 먼저 눌러요.");
+  $("wTips").innerHTML = tips.map(t => `<div class="item">${esc(t)}</div>`).join("");
+  const open = Object.values(S.errors).filter(e => e.resolved !== "Y"); const cnt = {}; open.forEach(e => { const k = `${e.exam} ${e.part||""} · ${e.error_type}`; cnt[k] = (cnt[k]||0)+1; });
+  const top = Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  $("wWeak").innerHTML = top.length ? top.map(([k,n]) => `<div class="item"><span>${esc(k)}</span><span class="tag">${n}개</span></div>`).join("") : `<p class="mut">안 푼 오답이 없어요.</p>`;
+}
+
+function render(){ renderToday(); renderMock(); renderErr(); renderWeek(); }
+
+// ---- tabs
+function show(v){ ["today","mock","err","week"].forEach(x => $("v-"+x).classList.toggle("hide", x !== v)); document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === v)); ls.set("kooka-tab", v); }
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => { show(b.dataset.v); scrollTo(0,0); });
+show(ls.get("kooka-tab") || "today");
+
+$("today").textContent = `${TODAY.replace(/-/g,".")} (${WD[new Date().getDay()]})`;
+for (const c of ["daily","mock","errors","official"]) S[c] = ls.get("kooka-"+c) || {};
+render();
+
+// ---- export / backup (format matches tools/sync.py pull)
+const COLS = ["daily","mock","errors","official"];
+const dump = () => JSON.stringify({ app: "kooka", exportedAt: new Date().toISOString(), ...Object.fromEntries(COLS.map(c => [c, Object.entries(S[c]).map(([id, data]) => ({ id, data }))])) });
+const markExported = () => { ls.set("kooka-lastExport", TODAY); exportNag(); };
+function exportNag(){
+  const has = COLS.some(c => Object.keys(S[c]).length), last = ls.get("kooka-lastExport");
+  const age = last ? Math.round((parse(TODAY) - parse(last)) / 864e5) : null;
+  const show = has && (age === null || age >= 7);
+  $("dbwarn").classList.toggle("hide", !show);
+  if (show) $("dbwarn").textContent = age === null ? "아직 기록을 내보낸 적이 없어요. 주간 탭 맨 아래에서 '기록 복사'를 눌러 PC의 Claude에게 붙여 넣어 주세요." : `마지막 내보내기가 ${age}일 전이에요. 주간 탭 맨 아래에서 '기록 복사'를 눌러 주세요.`;
+}
+$("xCopy").onclick = async () => { try { await navigator.clipboard.writeText(dump()); $("xSv").textContent = "복사됨 — PC 대화에 붙여 넣으세요"; markExported(); } catch { $("xIn").value = dump(); $("xIn").closest("details").open = true; $("xSv").textContent = "자동 복사가 막혔어요. 아래 칸을 길게 눌러 전체 복사해 주세요"; } };
+$("xFile").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([dump()], { type: "application/json" })); a.download = `kooka-${TODAY}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); $("xSv").textContent = "파일 저장을 시작했어요"; markExported(); };
+$("xLoad").onclick = () => {
+  let x; try { x = JSON.parse($("xIn").value); } catch { $("xLv").textContent = "형식이 맞지 않아요"; return; }
+  let n = 0;
+  for (const c of COLS) for (const { id, data } of (x[c] || [])) { const cur = S[c][id]; if (id && data && (!cur || (data.updatedAt || "") > (cur.updatedAt || ""))) { S[c][id] = data; n++; } ls.set("kooka-"+c, S[c]); }
+  render(); $("xLv").textContent = `${n}개 합쳤어요`; $("xIn").value = "";
+};
+exportNag();
+try { navigator.storage?.persist?.(); } catch {}
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
